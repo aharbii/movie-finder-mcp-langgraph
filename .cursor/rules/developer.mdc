@@ -1,0 +1,26 @@
+---
+description: Developer workflow for langgraph-inspector MCP server (planned). Activate when implementing a GitHub issue in this repo.
+alwaysApply: false
+---
+
+# Developer — mcp/langgraph-inspector
+
+**Status: Planned** — not yet implemented. Check `gh issue list --repo aharbii/movie-finder-mcp-langgraph --state open` for the current implementation issue.
+
+## Pre-conditions
+
+An ADR must exist in `docs/architecture/decisions/` for the data source decision (LangSmith vs. MemorySaver) before any code is written.
+
+## Workflow (once ADR exists)
+
+1. `gh issue view <N> --repo aharbii/movie-finder-mcp-langgraph`
+2. Find `## Agent Briefing` — if missing, stop
+3. Implement, run `make check`
+4. Commit → PR in `aharbii/movie-finder-mcp-langgraph`
+
+## After PR merges
+
+```bash
+git add mcp/langgraph-inspector
+git commit -m "chore(mcp/langgraph-inspector): bump to latest main"
+```

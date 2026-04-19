@@ -1,0 +1,18 @@
+---
+description: Python standards for the langgraph-inspector MCP server.
+globs: ["**/*.py"]
+alwaysApply: false
+---
+
+# Python Standards — mcp/langgraph-inspector
+
+All root Python standards apply. Same MCP-specific rules as `mcp/qdrant-explorer`:
+- FastMCP pattern: tool docstrings become MCP manifest descriptions
+- Pydantic models for all tool parameters
+- Tool names must be snake_case and self-describing
+- Read-only access to LangSmith — never trigger pipeline runs
+- Tests mock the LangSmith API — never call live service in CI
+
+```bash
+make check    # ruff + mypy --strict + pytest
+```

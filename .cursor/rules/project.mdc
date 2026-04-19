@@ -1,0 +1,40 @@
+---
+description: Movie Finder — langgraph-inspector MCP context. Always active.
+alwaysApply: true
+---
+
+# mcp/langgraph-inspector — LangGraph State Inspector
+
+This is `movie-finder-mcp-langgraph` (`mcp/langgraph-inspector/`) — local DX tool for inspecting LangGraph pipeline runs.
+GitHub repo: `aharbii/movie-finder-mcp-langgraph` · Tracker: `aharbii/movie-finder`
+**Status: 🔧 Planned** — not yet implemented.
+
+## What this server will do
+
+MCP server exposing LangGraph introspection to AI agents via stdio. Enables the Debugger persona to inspect pipeline state transitions, node execution history, and checkpointed state without reading raw logs.
+
+## Planned MCP tools
+
+| Tool                    | Purpose                                              |
+|-------------------------|------------------------------------------------------|
+| `list_runs`             | List recent LangGraph pipeline runs                  |
+| `get_run_state`         | Fetch `MovieFinderState` snapshot for a run          |
+| `get_node_history`      | Execution sequence and outputs for each node in a run|
+| `get_last_error`        | Most recent pipeline error with stack trace          |
+
+## Stack
+
+- Python 3.13, `mcp` (FastMCP), `uv` standalone project, Pydantic v2
+- Runs via `stdio` — not deployed to production
+- Will connect to LangSmith API or local checkpoint store
+
+## Non-negotiables
+
+- Runs via `uv run` — no global package dependencies
+- `mypy --strict` must pass
+- Read-only access to pipeline state — no mutation tools
+- Never `git add -A`, never `--no-verify`, Conventional Commits
+
+## Personas available
+
+`/architect` (tool contract design — start here before implementing), `/developer` (implement the planned tools), `/sdet` (mock LangGraph responses for tool tests).

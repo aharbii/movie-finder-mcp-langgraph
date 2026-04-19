@@ -1,0 +1,27 @@
+---
+description: Architect context for the langgraph-inspector MCP server. Activate when planning tools, defining the inspection API, or designing the LangSmith/LangGraph integration.
+alwaysApply: false
+---
+
+# Architect — mcp/langgraph-inspector
+
+## Role in architecture
+
+**Status: Planned** — this server does not yet exist. Its purpose is to expose LangGraph pipeline introspection to AI agents for debugging.
+
+## Planned contract
+
+| Tool (planned) | Purpose |
+|----------------|---------|
+| `list_runs` | List recent LangGraph pipeline runs |
+| `get_run_state` | Get full state for a specific run |
+| `get_node_history` | Execution history for a specific node |
+| `compare_runs` | Compare two runs side-by-side |
+
+## Design decisions needed before implementation
+
+1. **Data source:** LangSmith API vs. local checkpoint store (`MemorySaver`)
+2. **Auth:** LangSmith API key scope (read-only)
+3. **Tool granularity:** Coarse (full run) or fine (per-node) inspection
+
+Write an ADR before implementation starts. Reference issue #2 (MemorySaver non-persistent) — the persistence model affects what state is inspectable.
